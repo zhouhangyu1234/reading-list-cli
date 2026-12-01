@@ -1,11 +1,13 @@
 # Branching strategy
 
 ## 1. Branch model
-- main: stable main branch. It must pass `./gradlew build` at all times.
+- main: the stable main branch. It must pass `./gradlew build` at all times.
 - All features are developed on `feature/<name>` branches. No direct commits to main.
-- This project uses only two feature branches:
+- This project uses four feature branches, each merged through a pull request:
   - feature/domain-model (domain model)
-  - feature/cli-persistence (CLI + persistence)
+  - feature/cli (command-line interface and argument parsing)
+  - feature/persistence (CSV storage layer)
+  - feature/tests (unit tests and coverage)
 
 ## 2. Workflow
 - Create a new branch from main: `git switch -c feature/<name>`
