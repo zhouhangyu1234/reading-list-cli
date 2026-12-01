@@ -11,7 +11,7 @@
 ### Toolchain status
 - Build: `./gradlew build` passes
 - Test: Not started yet (planned for 12/03)
-- Static analysis: Not integrated due to time constraints. This will be noted in README.
+- Static analysis: ktlint 1.5.0 integrated into the build via the ktlint Gradle plugin 14.2.0; runs as part of `./gradlew build` with zero unresolved findings. No suppressions were needed, so no justification is required.
 ### Next steps
 - 12/02: Implement three CLI commands and CSV persistence through two pull requests
 - 12/03: Unit tests, JaCoCo coverage report and the fourth PR, first draft of README

@@ -1,4 +1,5 @@
 import java.util.HashSet
+
 class ReadingList {
     private val byTitle: MutableMap<String, Book> = HashMap()
     private val byTag: MutableMap<String, MutableSet<Book>> = HashMap()
@@ -14,11 +15,12 @@ class ReadingList {
         return true
     }
 
-    fun get(title: String): Book? {
-        return byTitle[title]
-    }
+    fun get(title: String): Book? = byTitle[title]
 
-    fun mark(title: String, status: Status): Boolean {
+    fun mark(
+        title: String,
+        status: Status,
+    ): Boolean {
         val oldBook = byTitle[title] ?: return false
         val newBook = oldBook.copy(status = status)
         // Update the byTitle index
@@ -32,15 +34,9 @@ class ReadingList {
         return true
     }
 
-    fun listByTag(tag: String): List<Book> {
-        return byTag[tag]?.toList() ?: emptyList()
-    }
+    fun listByTag(tag: String): List<Book> = byTag[tag]?.toList() ?: emptyList()
 
-    fun all(): List<Book> {
-        return byTitle.values.toList()
-    }
+    fun all(): List<Book> = byTitle.values.toList()
 
-    fun size(): Int {
-        return byTitle.size
-    }
+    fun size(): Int = byTitle.size
 }

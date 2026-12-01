@@ -5,5 +5,5 @@ data class Book(
     val author: String,
     val status: Status = Status.WANT_TO_READ,
     val tags: Set<String> = emptySet(),
-    val addedAt: LocalDate = LocalDate.now()
+    val addedAt: LocalDate = LocalDate.now(),
 )
