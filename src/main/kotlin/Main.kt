@@ -1,13 +1,16 @@
+import java.nio.file.Path
+
 fun main(args: Array<String>) {
     if (args.isEmpty()) {
         printUsage()
         return
     }
-    val readingList = ReadingList()
+    val store = CsvStore(Path.of("books.csv"))
+    val readingList = store.load()
     when (args[0]) {
-        "add" -> handleAdd(readingList, args)
+        "add" -> handleAdd(readingList, store, args)
         "list" -> handleList(readingList, args)
-        "mark" -> handleMark(readingList, args)
+        "mark" -> handleMark(readingList, store, args)
         else -> {
             println("Unknown command: ${args[0]}")
             printUsage()
@@ -25,6 +28,7 @@ fun printUsage() {
 
 fun handleAdd(
     list: ReadingList,
+    store: CsvStore,
     args: Array<String>,
 ) {
     if (args.size < 3) {
@@ -45,6 +49,7 @@ fun handleAdd(
         )
     val ok = list.add(book)
     if (ok) {
+        store.save(list)
         println("Added: ${book.title}")
     } else {
         println("Error: a book titled '${book.title}' already exists.")
@@ -73,6 +78,7 @@ fun handleList(
 
 fun handleMark(
     list: ReadingList,
+    store: CsvStore,
     args: Array<String>,
 ) {
     if (args.size < 3) {
@@ -89,6 +95,7 @@ fun handleMark(
     val title = args[1]
     val ok = list.mark(title, status)
     if (ok) {
+        store.save(list)
         println("Marked '$title' as $status")
     } else {
         println("Error: no book titled '$title'.")
