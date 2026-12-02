@@ -1,11 +1,16 @@
 plugins {
     kotlin("jvm") version "2.2.20"
     jacoco
+    application
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
 }
 
 group = "edu.nuist.sdt"
 version = "1.0.0"
+
+application {
+    mainClass.set("MainKt")
+}
 
 repositories {
     mavenCentral()
