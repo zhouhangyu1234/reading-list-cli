@@ -1,5 +1,20 @@
 # Project log
 
+## 2026-12-03
+### Decision
+- Replaced detekt with ktlint after detekt crashed on the locally installed JDK 25. ktlint 1.5.0 runs inside `check`, so `./gradlew build` is the single quality gate.
+- Added tests for command-line parsing in addition to domain and persistence tests, because the brief explicitly expects command-line parsing to be covered.
+### Progress
+- Merged four feature branches through pull requests: domain model, CLI, persistence, and tests
+- Added `README.md` with purpose, build/run instructions, architecture note, results, and reflection
+- Added `CliTest` covering argument parsing, validation, duplicate handling, status parsing, and output
+### Toolchain status
+- Build: `./gradlew clean build` passes on `main` after every merge
+- Test: 16 tests pass (7 CLI, 6 domain, 3 persistence); JaCoCo reports 105/119 lines covered (88%)
+- Static analysis: ktlint reports zero findings; no suppression was needed
+### Next steps
+- 12/04: Export the report to PDF, tag the release, and rehearse the ten-minute live demonstration
+
 ## 2026-12-01
 ### Decision
 - Topic: reading-list manager
